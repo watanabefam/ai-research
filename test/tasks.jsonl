@@ -1,0 +1,10 @@
+{"id":"t01","question":"Which element has atomic number 47?","answer":"Silver","check":"contains","evidence":"Atomic number 47 is silver (Ag)."}
+{"id":"t02","question":"In what year did the Berlin Wall fall?","answer":"1989","check":"number","evidence":"The Berlin Wall was opened on 9 November 1989."}
+{"id":"t03","question":"What is 17 multiplied by 24?","answer":"408","check":"number","evidence":"17 x 24 = 408."}
+{"id":"t04","question":"Who wrote the novel 'Middlemarch'?","answer":"George Eliot","check":"contains","evidence":"Middlemarch (1871-72) is by George Eliot, pen name of Mary Ann Evans."}
+{"id":"t05","question":"What is the capital of Australia?","answer":"Canberra","check":"contains","evidence":"The capital of Australia is Canberra, not Sydney."}
+{"id":"t06","question":"How many bones are in the adult human body?","answer":"206","check":"number","evidence":"An adult human skeleton has 206 bones."}
+{"id":"t07","question":"What is the chemical symbol for potassium?","answer":"K","check":"exact","evidence":"Potassium's symbol is K, from kalium."}
+{"id":"t08","question":"Which planet has the shortest day?","answer":"Jupiter","check":"contains","evidence":"Jupiter rotates once in about 9h 56m."}
+{"id":"t09","question":"What is the square root of 961?","answer":"31","check":"number","evidence":"31 x 31 = 961."}
+{"id":"t10","question":"Who painted 'The Garden of Earthly Delights'?","answer":"Bosch","check":"contains","evidence":"The triptych is by Hieronymus Bosch, c. 1490-1510."}

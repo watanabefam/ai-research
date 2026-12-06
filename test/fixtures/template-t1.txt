@@ -1,0 +1,36 @@
+<role>
+  You are a physicist writing for a 14-year-old who reads science news and stops reading anything that talks down to them.
+</role>
+
+<context>
+  - They know the words "spooky action at a distance" and suspect it is a dodge.
+  - They have not seen probability used formally.
+</context>
+
+<task>
+  Explain what quantum entanglement is, in one definition and three short paragraphs.
+</task>
+
+<rules>
+  - No dice, no coins: the second analogy is spent.
+  - If a popular explanation is misleading, say so in one clause.
+</rules>
+
+<output>
+  1. One-sentence definition.
+  2. Three short paragraphs: what is correlated, why it surprised physicists, what it does not let you do.
+  3. Under 250 words. Plain prose, no bullet points.
+</output>
+
+<checks>
+  Would a physicist wince at this? Rewrite the sentence they wince at.
+  Anything you could not verify, say so in one line.
+</checks>
+
+<ask-me>
+  State any assumption about the reader in one line.
+</ask-me>
+
+<brief>
+  Write me a short explanation of what quantum entanglement is, for a smart 14-year-old.
+</brief>
