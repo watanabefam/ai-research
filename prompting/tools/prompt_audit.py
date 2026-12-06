@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """Count what a prompt gave the model a chance to know. Standard library only.
 
-    python3 tools/prompt_audit.py prompt.txt
-    python3 tools/prompt_audit.py --json prompt.txt
+    (from prompting/)  python3 tools/prompt_audit.py prompt.txt
+                       python3 tools/prompt_audit.py --json prompt.txt
 
 This does not judge quality; nobody can do that without the task's answer key.
 It counts the eight template blocks, flags the signals that the research says

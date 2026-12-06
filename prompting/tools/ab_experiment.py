@@ -2,7 +2,7 @@
 """Run the arms of the template experiment on your own model.
 
     export OPENAI_API_KEY=...            # or point --base-url at any
-    python3 tools/ab_experiment.py --model gpt-4.1-mini --limit 10 --out results.json
+    (from prompting/)  python3 tools/ab_experiment.py --model gpt-4.1-mini --limit 10 --out results.json
 
 Three arms, same tasks, same scoring:
 
@@ -117,7 +117,8 @@ def main(argv):
     ap.add_argument("--model", required=True)
     ap.add_argument("--base-url", default=os.environ.get("OPENAI_BASE_URL", "https://api.openai.com/v1"))
     ap.add_argument("--api-key-env", default="OPENAI_API_KEY")
-    ap.add_argument("--tasks", default="test/tasks.jsonl")
+    ap.add_argument("--tasks", default=os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))),
+                                                   "test", "tasks.jsonl"))
     ap.add_argument("--limit", type=int, default=10)
     ap.add_argument("--temperature", type=float, default=0.0)
     ap.add_argument("--max-tokens", type=int, default=300)

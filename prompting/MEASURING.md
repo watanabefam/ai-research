@@ -19,12 +19,13 @@ Plainly: a prompt is good when the model's answer clears a bar you would have pa
 | Output **precision** | The tools are cheap; the review is not. But precision changes what the reader must discard. |
 | **Latency** | A correlate of cost, not of value. A slow prompt that gets a correct answer first time is cheaper. |
 
-The evidence for each direction is in `evidence/README.md`. The short version: the *brevity with a floor* term is the one most often skipped by practitioners and most clearly measured in the research.
+The evidence for each direction is in `evidence/README.md`, under this folder. The short version: the *brevity with a floor* term is the one most often skipped by practitioners and most clearly measured in the research.
 
 ## Three free checks, no model required
 
 ```bash
-python3 tools/prompt_audit.py my-prompt.txt          # the eight blocks, tiers, the ratio
+cd prompting
+python3 tools/prompt_audit.py my-prompt.txt          # the blocks, the tier, the signals
 python3 tools/prompt_audit.py my-prompt.txt --json   # the same, for a script
 ```
 
@@ -46,6 +47,7 @@ The repository ships a harness, `tools/ab_experiment.py`, for the experiment the
 
 ```bash
 # export your provider's key; the harness is provider-agnostic (OpenAI-compatible)
+cd prompting
 python3 tools/ab_experiment.py --model gpt-4.1-mini --limit 20 --out results.json
 ```
 

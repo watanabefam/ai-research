@@ -15,8 +15,10 @@ import os
 import re
 import sys
 
-ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-sys.path.insert(0, os.path.join(ROOT, "tools"))
+HERE = os.path.dirname(os.path.abspath(__file__))          # prompting/test
+PRESS = os.path.dirname(HERE)                              # prompting
+ROOT = os.path.dirname(PRESS)                              # the repository
+sys.path.insert(0, os.path.join(PRESS, "tools"))
 
 import prompt_audit as audit  # noqa: E402
 
@@ -32,12 +34,19 @@ def check(name, cond, detail=""):
 
 
 def read(*parts):
+    """Read a path relative to the repository root."""
     with open(os.path.join(ROOT, *parts), encoding="utf-8") as fh:
         return fh.read()
 
 
+def read_press(*parts):
+    """Read a path relative to prompting/."""
+    with open(os.path.join(PRESS, *parts), encoding="utf-8") as fh:
+        return fh.read()
+
+
 def test_template_blocks():
-    tpl = read("prompting", "TEMPLATE.md")
+    tpl = read_press("TEMPLATE.md")
     """The template must name all nine blocks in its code block, in its own order."""
     expected = ["role", "context", "task", "rules", "examples", "output", "checks", "ask-me", "brief"]
     fences = tpl.split("```text")
@@ -51,7 +60,7 @@ def test_template_blocks():
 
 
 def test_variants_only_delete_or_extend():
-    variants = read("prompting", "VARIANTS.md")
+    variants = read_press("VARIANTS.md")
     template_blocks = {"role", "context", "task", "rules", "examples", "output", "checks", "ask-me", "brief"}
     blocks = set(re.findall(r"<(role|context|task|rules|examples|output|checks|ask-me|brief)>", variants))
     check("variants use template block names", len(blocks) >= 5, str(sorted(blocks)))
@@ -64,14 +73,14 @@ def test_variants_only_delete_or_extend():
 
 
 def test_audit_fixtures():
-    cases = {"test/fixtures/bare.txt": "untagged", "test/fixtures/template-t1.txt": "T2"}
+    cases = {"test/fixtures/bare.txt": "untagged", "test/fixtures/template-t1.txt": "T2"}  # relative to prompting/
     for path, tier in cases.items():
-        got = audit.audit(read(path))["tier"]
+        got = audit.audit(read_press(path))["tier"]
         check("audit classifies %s as %s" % (os.path.basename(path), tier), got == tier, got)
 
 
 def test_documented_bands_match_tool():
-    tpl = read("prompting", "TEMPLATE.md")
+    tpl = read_press("TEMPLATE.md")
     m = re.search(r"\|\s*\*\*T0 Bare\*\*.*?\|\s*~(\d+)-(\d+) words\s*\|", tpl)
     check("template documents a T0 band", m is not None)
     if m:
@@ -80,7 +89,7 @@ def test_documented_bands_match_tool():
 
 
 def test_evidence_identifiers():
-    ev = read("evidence", "README.md")
+    ev = read_press("evidence", "README.md")
     ids = re.findall(r"arxiv\.org/abs/(\d{4}\.\d{4,5})", ev)
     check("evidence cites at least ten papers", len(ids) >= 10, str(len(ids)))
     check("every evidence row is numbered", ev.count("| [arXiv:") + ev.count("| Sclar") > 0)
@@ -91,10 +100,10 @@ def test_evidence_identifiers():
 def test_no_blacklisted_tricks():
     """The repository's own argument: these tricks do not survive scrutiny, so it must
     not quietly reintroduce them in a code block a reader would copy."""
-    files = ["prompting/TEMPLATE.md", "prompting/VARIANTS.md", "prompting/START-HERE.md"]
+    files = ["TEMPLATE.md", "VARIANTS.md", "START-HERE.md"]  # relative to prompting/
     tricks = [r"\bI('| a)?m going to tip\b", r"\byou will be penalized\b", r"\bYOU MUST\b", r"\btake a deep breath\b"]
     for f in files:
-        text = read(*f.split("/"))
+        text = read_press(*f.split("/"))
         for trick in tricks:
             hit = re.search(trick, text, re.I)
             check("%s does not teach '%s'" % (f, trick), hit is None, hit.group(0) if hit else "")
@@ -102,14 +111,13 @@ def test_no_blacklisted_tricks():
 
 def test_harness_builds_and_scores():
     """The A/B harness must be runnable without a key."""
-    sys.path.insert(0, os.path.join(ROOT, "tools"))
-    import ab_experiment  # noqa: E402
+    import ab_experiment  # noqa: E402  (sys.path already carries prompting/tools)
     check("A/B harness selftest passes", ab_experiment.selftest() == 0)
 
 
 def test_tasks_fixture():
     import json
-    with open(os.path.join(ROOT, "test", "tasks.jsonl"), encoding="utf-8") as fh:
+    with open(os.path.join(PRESS, "test", "tasks.jsonl"), encoding="utf-8") as fh:
         tasks = [json.loads(l) for l in fh if l.strip()]
     check("ten tasks in the fixture", len(tasks) == 10, str(len(tasks)))
     required = {"id", "question", "answer", "check", "evidence"}
