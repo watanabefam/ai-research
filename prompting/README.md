@@ -8,6 +8,7 @@ The template, the guides around it, and the tools that measure it.
 | [`TEMPLATE.md`](TEMPLATE.md) | The template itself, and why each block is in that order |
 | [`VARIANTS.md`](VARIANTS.md) | The same template for writing, code, research, analysis and agents |
 | [`MEASURING.md`](MEASURING.md) | Tell whether a change helped, without fooling yourself |
+| [`OVERNIGHT.md`](OVERNIGHT.md) | See why a prompt cannot run a project overnight, and what does |
 
 The one-line version, if you are about to close this tab:
 

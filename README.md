@@ -30,10 +30,11 @@ The order is the compression. Rules stated before the reader is known, or contex
 | `prompting/START-HERE.md` | Ninety seconds to a filled template, with a before/after you can copy |
 | `prompting/VARIANTS.md` | The same blocks for writing, code, research, analysis with data, and agents |
 | `prompting/MEASURING.md` | The ratio written down, and how to tell whether a change helped |
-| `evidence/README.md` | Twelve claims with identifiers, what they support, and where the research splits |
-| `tools/prompt_audit.py` | Counts the blocks and the signals; no model, no key |
-| `tools/ab_experiment.py` | Runs the three-arm experiment on your own model |
-| `test/test_template.py` | Keeps this repository's claims about itself true |
+| `prompting/OVERNIGHT.md` | Why no prompt finishes a project unattended, and the shape of what does |
+| `prompting/evidence/README.md` | Claims with identifiers, what they support, and where the research splits |
+| `prompting/tools/prompt_audit.py` | Counts the blocks and the signals; no model, no key |
+| `prompting/tools/ab_experiment.py` | Runs the three-arm experiment on your own model |
+| `prompting/test/test_template.py` | Keeps this repository's claims about itself true |
 
 ## The three tiers
 
